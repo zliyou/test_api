@@ -1,0 +1,13 @@
+@baseUrl={{host}}/auth
+
+###
+
+# @name loginAdmin
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+    "password": "12344123",
+    "email": "67647597@163.com",
+    "code": "1233"
+}
