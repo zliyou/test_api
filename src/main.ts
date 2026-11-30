@@ -1,5 +1,5 @@
 import { NestFactory, Reflector } from '@nestjs/core';
-import { ClassSerializerInterceptor } from '@nestjs/common';
+import { ClassSerializerInterceptor, ValidationPipe } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { AppModule } from './app.module.js';
 import { ResponseInterceptor } from './common/interceptors/response/response.interceptor.js';
@@ -15,6 +15,12 @@ async function bootstrap() {
   app.useGlobalFilters(new AllExceptionsFilter())
 
   app.useGlobalGuards(new JwtAuthGuard(app.get(JwtService), reflector))
+
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true,                  // 自动过滤掉 DTO 中未定义的字段
+    forbidNonWhitelisted: true,       // 有未定义字段时直接报错
+    transform: true,                  // 自动转换类型（如 string → number）
+  }))
 
   app.useGlobalInterceptors(
     new ResponseInterceptor(),

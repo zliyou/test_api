@@ -19,9 +19,9 @@ Authorization: Bearer {{auth_token}}
 
 {
     "name": "sample {{$randomInt 1 998}}",
-    "email": "{{$randomInt 1235687 98563254}}@163.com",
-    "password": "12344123",
-    "code": "2231"
+    "email": "72270736748@qq.com",
+    "password": "233333332222",
+    "code": "112331"
 }
 
 ###

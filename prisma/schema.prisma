@@ -20,6 +20,29 @@ model User {
   createAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   status Int @default(1)
-  password String @default("")
+  password String @db.VarChar()
   avatar String @default("")
+  posts  Post[]
 }
+
+model Post {
+  id          Int         @id @default(autoincrement())
+  title       String      @default("")
+  description String      @default("")
+  userId      Int
+  user        User        @relation(fields: [userId], references: [id])
+  images      PostImage[]
+  status      Int         @default(1)
+  createAt    DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model PostImage {
+  id      Int      @id @default(autoincrement())
+  url     String   // 图片地址
+  caption String   @default("")  // 图片介绍文案
+  sort    Int      @default(0)   // 排序
+  postId  Int
+  post    Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+}
+

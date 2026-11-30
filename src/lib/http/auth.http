@@ -9,5 +9,8 @@ Content-Type: application/json
 {
     "password": "12344123",
     "email": "67647597@163.com",
-    "code": "1233"
+    "code": "537926"
 }
+
+###
+GET {{baseUrl}}/get_code?email=72270736748@qq.com
