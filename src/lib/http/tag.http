@@ -1,0 +1,45 @@
+@baseUrl={{host}}/tag
+
+### 分页列表
+
+GET {{baseUrl}}?page=1&pageSize=10
+Authorization: Bearer {{auth_token}}
+
+### 按名称搜索
+
+GET {{baseUrl}}?page=1&pageSize=10&name=自然
+Authorization: Bearer {{auth_token}}
+
+### 详情（含关联照片）
+
+GET {{baseUrl}}/1
+Authorization: Bearer {{auth_token}}
+
+### 创建标签
+
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "name": "动物",
+    "describe": "动物相关标签",
+    "sort": 3
+}
+
+### 更新标签
+
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "name": "大自然",
+    "describe": "更新后的描述",
+    "sort": 10
+}
+
+### 删除标签（软删除）
+
+DELETE {{baseUrl}}/1
+Authorization: Bearer {{auth_token}}

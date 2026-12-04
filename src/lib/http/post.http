@@ -1,0 +1,80 @@
+@baseUrl={{host}}/post
+
+###
+
+GET {{baseUrl}}?page=1&pageSize=10
+Authorization: Bearer {{auth_token}}
+
+###
+
+GET {{baseUrl}}/1
+Authorization: Bearer {{auth_token}}
+
+
+###
+
+POST {{baseUrl}}
+content-type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "title": "标题1",
+    "description": "描述1",
+    "images": [{
+        "url": "https://picsum.photos/200/300?1",
+        "caption": "desc1",
+        "sort": 1
+    },{
+        "url": "https://picsum.photos/200/300?2",
+        "caption": "desc2",
+        "sort": 2
+    }],
+    "status": 1
+}
+
+###
+
+PATCH {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "id": 1,
+    "userId": 16,
+    "images": [
+        {
+            "id": 1,
+            "url": "https://picsum.photos/200/300?1",
+            "caption": "desc1 default",
+            "sort": 1,
+            "postId": 1
+        },
+        {
+            "id": 2,
+            "url": "https://picsum.photos/200/300?2",
+            "caption": "desc2 default",
+            "sort": 2,
+            "postId": 1
+        },
+        {
+            "id": 4,
+            "url": "https://picsum.photos/200/300?3",
+            "caption": "desc3 default",
+            "sort": 3,
+            "postId": 1
+        },
+        {
+            "id": 8,
+            "url": "https://picsum.photos/200/300?4",
+            "caption": "desc4 default",
+            "sort": 4,
+            "postId": 1
+        }
+    ]
+}
+
+###
+
+DELETE {{baseUrl}}/2
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}

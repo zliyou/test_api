@@ -1,0 +1,46 @@
+@baseUrl={{host}}/category
+
+### 分页列表
+
+GET {{baseUrl}}?page=1&pageSize=10
+Authorization: Bearer {{auth_token}}
+
+### 按名称搜索
+
+GET {{baseUrl}}?page=1&pageSize=10&name=风景
+Authorization: Bearer {{auth_token}}
+
+### 详情（含照片+标签）
+
+GET {{baseUrl}}/1
+Authorization: Bearer {{auth_token}}
+
+### 创建分类
+
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "name": "风景",
+    "describe": "自然风光类照片",
+    "cover": "https://picsum.photos/400/300",
+    "sort": 1
+}
+
+### 更新分类
+
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "name": "自然风光",
+    "describe": "更新后的描述",
+    "sort": 10
+}
+
+### 删除分类（软删除）
+
+DELETE {{baseUrl}}/1
+Authorization: Bearer {{auth_token}}

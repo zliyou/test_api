@@ -57,6 +57,9 @@ export class UserService {
       where: {
         id,
         status: 1
+      },
+      include: {
+        posts: true
       }
     })
     return result;

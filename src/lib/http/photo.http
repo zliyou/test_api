@@ -1,0 +1,84 @@
+@baseUrl={{host}}/photo
+
+### 分页列表
+
+GET {{baseUrl}}?page=1&pageSize=10
+Authorization: Bearer {{auth_token}}
+
+### 按分类筛选
+
+GET {{baseUrl}}?page=1&pageSize=10&categoryId=1
+Authorization: Bearer {{auth_token}}
+
+### 按标签筛选
+
+GET {{baseUrl}}?page=1&pageSize=10&tagId=1
+Authorization: Bearer {{auth_token}}
+
+### 按标题搜索
+
+GET {{baseUrl}}?page=1&pageSize=10&title=风景
+Authorization: Bearer {{auth_token}}
+
+### 详情
+
+GET {{baseUrl}}/1
+Authorization: Bearer {{auth_token}}
+
+### 创建照片（不带标签）
+
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "categoryId": 1,
+    "title": "风景照",
+    "imageUrl": "https://picsum.photos/800/600",
+    "thumbUrl": "https://picsum.photos/200/150",
+    "tips": "拍摄于山顶",
+    "sort": 1
+}
+
+### 创建照片（带标签）
+
+POST {{baseUrl}}
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "categoryId": 1,
+    "title": "城市夜景",
+    "imageUrl": "https://picsum.photos/800/600?2",
+    "thumbUrl": "https://picsum.photos/200/150?2",
+    "tips": "拍摄于市中心",
+    "tagIds": [1, 2, 3],
+    "sort": 2
+}
+
+### 更新照片基本信息
+
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "title": "更新后的标题",
+    "imageUrl": "https://picsum.photos/800/600?new",
+    "sort": 10
+}
+
+### 更新照片标签关联
+
+PATCH {{baseUrl}}/1
+Content-Type: application/json
+Authorization: Bearer {{auth_token}}
+
+{
+    "tagIds": [1, 3, 5]
+}
+
+### 删除照片
+
+DELETE {{baseUrl}}/1
+Authorization: Bearer {{auth_token}}

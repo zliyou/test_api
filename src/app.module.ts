@@ -4,6 +4,9 @@ import { AuthModule } from './auth/auth.module.js';
 import { ConfigModule } from '@nestjs/config';
 import { RedisModule } from '@nestjs-modules/ioredis'
 import { PostModule } from './post/post.module.js';
+import { CategoryModule } from './category/category.module.js';
+import { TagModule } from './tag/tag.module.js';
+import { PhotoModule } from './photo/photo.module.js';
 
 @Module({
   imports: [
@@ -19,7 +22,10 @@ import { PostModule } from './post/post.module.js';
     }),
     UserModule,
     AuthModule,
-    PostModule
+    PostModule,
+    CategoryModule,
+    TagModule,
+    PhotoModule
   ],
 })
 export class AppModule {}

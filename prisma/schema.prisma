@@ -46,3 +46,49 @@ model PostImage {
   post    Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
 }
 
+model Category {
+  id      Int      @id @default(autoincrement())
+  name    String   @db.Text
+  describe String   @default("")
+  cover   String   @default("")
+  sort    Int     @default(0)
+  status  Int     @default(1)
+  createAt    DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  photos Photo[]
+}
+
+model Tag {
+  id      Int      @id @default(autoincrement())
+  name    String   @db.Text
+  describe String   @default("")
+  sort    Int     @default(0)
+  status  Int     @default(1)
+  createAt    DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  photos  PhotoTag[]
+}
+
+model Photo {
+  id      Int      @id @default(autoincrement())
+  categoryId  Int
+  category   Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict )
+  title  String @default("")
+  imageUrl  String @default("")
+  thumbUrl  String @default("")
+  tips  String @default("")
+  tags    PhotoTag[]
+  sort    Int     @default(0)
+  status  Int     @default(1)
+  createAt    DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model PhotoTag {
+  photoId Int
+  tagId   Int
+  photo   Photo @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  tag     Tag   @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([photoId, tagId])
+}

@@ -18,7 +18,7 @@ async function bootstrap() {
 
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,                  // 自动过滤掉 DTO 中未定义的字段
-    forbidNonWhitelisted: true,       // 有未定义字段时直接报错
+    // forbidNonWhitelisted: true,    // 移除：不再对未定义字段报错，只是静默过滤
     transform: true,                  // 自动转换类型（如 string → number）
   }))
 
