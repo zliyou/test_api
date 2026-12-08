@@ -13,4 +13,4 @@ Content-Type: application/json
 }
 
 ###
-GET {{baseUrl}}/get_code?email=72270736748@qq.com
+GET {{baseUrl}}/get_code?email=2270736748@qq.com

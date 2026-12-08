@@ -2,7 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, SerializeOptions, Qu
 import { CategoryService } from './category.service.js';
 import { CreateCategoryDto } from './dto/create-category.dto.js';
 import { UpdateCategoryDto } from './dto/update-category.dto.js';
-import { CategoryEntity } from './entities/category.entity.js';
+import { CategoryEntity, CategoryEntityResponse } from './entities/category.entity.js';
 
 export interface CategorySearchQuery {
   page: number;
@@ -20,7 +20,7 @@ export class CategoryController {
   }
 
   @Get()
-  @SerializeOptions({ type: CategoryEntity, excludeExtraneousValues: true })
+  @SerializeOptions({ type: CategoryEntityResponse, excludeExtraneousValues: true })
   findAll(@Query() query: CategorySearchQuery) {
     return this.categoryService.findAll(query);
   }

@@ -41,8 +41,10 @@ export class PhotoService {
       where.categoryId = +query.categoryId;
     }
 
-    if (query?.tagId) {
-      where.tags = { some: { tagId: +query.tagId } };
+    if (query?.tagIds?.length) {
+      where.AND = query.tagIds.map((tagId) => ({
+        tags: { some: { tagId: +tagId } },
+      }));
     }
 
     if (query?.title) {

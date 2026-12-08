@@ -10,9 +10,14 @@ Authorization: Bearer {{auth_token}}
 GET {{baseUrl}}?page=1&pageSize=10&categoryId=1
 Authorization: Bearer {{auth_token}}
 
-### 按标签筛选
+### 按标签筛选（单个标签）
 
-GET {{baseUrl}}?page=1&pageSize=10&tagId=1
+GET {{baseUrl}}?page=1&pageSize=10&tagIds=1
+Authorization: Bearer {{auth_token}}
+
+### 按标签筛选（多个标签，AND 关系）
+
+GET {{baseUrl}}?page=1&pageSize=10&tagIds=1&tagIds=2
 Authorization: Bearer {{auth_token}}
 
 ### 按标题搜索
@@ -22,7 +27,7 @@ Authorization: Bearer {{auth_token}}
 
 ### 详情
 
-GET {{baseUrl}}/1
+GET {{baseUrl}}/3
 Authorization: Bearer {{auth_token}}
 
 ### 创建照片（不带标签）

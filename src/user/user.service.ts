@@ -36,20 +36,30 @@ export class UserService {
     };
   }
 
-  findAll(query: UserSearchQuery) {
-    const user = prisma.user.findMany({
-      where: {
-        name: { contains: query?.name },
-        email: { contains: query?.email },
-        status: 1,
-      },
-      take: +query.pageSize,
-      skip: (query.page - 1) * query.pageSize,
-      orderBy: {
-        id: 'asc'
-      }
-    });
-    return user;
+  async findAll(query: UserSearchQuery) {
+    const where: Record<string, unknown> = { status: 1 }
+    if (query?.name) {
+      where.name = { contains: query.name }
+    }
+    if (query?.email) {
+      where.email = { contains: query.email }
+    }
+
+    const [user, total] = await Promise.all([
+      prisma.user.findMany({
+        where,
+        take: +query.pageSize,
+        skip: (query.page - 1) * query.pageSize,
+        orderBy: {
+          id: 'asc'
+        }
+      }),
+      prisma.user.count({ where })
+    ])
+    return {
+      list: user,
+      total
+    };
   }
 
   findOne(id: number) {
@@ -59,7 +69,7 @@ export class UserService {
         status: 1
       },
       include: {
-        posts: true
+        // posts: true
       }
     })
     return result;

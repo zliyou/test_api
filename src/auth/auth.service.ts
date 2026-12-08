@@ -33,8 +33,11 @@ export class AuthService {
       id: user.id,
       email,
     };
-    const accessionToken = this.jwtService.signAsync(payload)
-    return accessionToken;
+    const accessionToken = await this.jwtService.signAsync(payload)
+    return {
+      token: accessionToken,
+      user
+    };
   }
 
   async sendEmail(to: string) {
@@ -43,10 +46,12 @@ export class AuthService {
     console.log('target code', code);
     // 存储到 Redis，key 为 code:邮箱，5 分钟后自动过期
     await this.redis.set(`user_create_code:${to}`, code, 'EX', 300);
-    return this.mailerService.sendMail({
+    console.log('target code', code);
+    this.mailerService.sendMail({
       to,
       subject: '您的验证码',
       html: `您的验证码是：<b>${code}</b>，5分钟内有效。`,
     })
+    return code;
   }
 }

@@ -8,7 +8,7 @@ export interface PhotoSearchQuery {
   page: number;
   pageSize: number;
   categoryId?: number;
-  tagId?: number;
+  tagIds?: number[];
   title?: string;
 }
 

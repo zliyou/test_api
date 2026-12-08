@@ -4,7 +4,6 @@ import { UserController } from './user.controller.js';
 import { AuthModule } from '../auth/auth.module.js';
 
 @Module({
-  imports: [AuthModule],
   controllers: [UserController],
   providers: [UserService],
 })

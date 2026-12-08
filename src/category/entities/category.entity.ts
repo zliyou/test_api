@@ -1,4 +1,4 @@
-import { Expose } from 'class-transformer';
+import { Expose, Type } from 'class-transformer';
 import { FormatDate } from '../../common/decorators/format-date.decorator.js';
 
 export class CategoryEntity {
@@ -20,11 +20,20 @@ export class CategoryEntity {
   @Expose()
   _count?: { photos: number };
 
-  @Expose({ groups: ['detail'] })
+  @Expose()
   @FormatDate('datetime')
   createAt: Date;
 
   @Expose({ groups: ['detail'] })
   @FormatDate('datetime')
   updatedAt: Date;
+}
+
+export class CategoryEntityResponse {
+  @Expose()
+  @Type(()=>CategoryEntity)
+  list: CategoryEntity
+
+  @Expose()
+  total: number
 }

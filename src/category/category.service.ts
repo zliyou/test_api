@@ -13,26 +13,36 @@ export class CategoryService {
     return { category_id: result.id };
   }
 
-  findAll(query: CategorySearchQuery) {
-    return prisma.category.findMany({
-      where: {
-        name: { contains: query?.name },
-        status: 1,
-      },
-      select: {
-        id: true,
-        name: true,
-        describe: true,
-        cover: true,
-        sort: true,
-        createAt: true,
-        updatedAt: true,
-        _count: { select: { photos: true } },
-      },
-      take: +query.pageSize,
-      skip: (query.page - 1) * query.pageSize,
-      orderBy: { sort: 'asc' },
-    });
+  async findAll(query: CategorySearchQuery) {
+    const where: Record<string, unknown> = { status: 1 }
+    if(query.name) {
+      where['name'] = {contains: query?.name}
+    }
+    const [list, total] = await Promise.all([
+      prisma.category.findMany({
+        where,
+        select: {
+          id: true,
+          name: true,
+          describe: true,
+          cover: true,
+          sort: true,
+          createAt: true,
+          updatedAt: true,
+          _count: { select: { photos: true } },
+        },
+        take: +query.pageSize,
+        skip: (query.page - 1) * query.pageSize,
+        orderBy: { sort: 'asc' },
+      }),
+      prisma.category.count({
+        where
+      })
+    ])
+    return {
+      list,
+      total
+    }
   }
 
   findOne(id: number) {

@@ -2,7 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, SerializeOptions, Qu
 import { UserService } from './user.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
-import { UserEntity } from './entities/user.entity.js';
+import { UserEntity, UserEntityResponse } from './entities/user.entity.js';
 
 export interface UserSearchQuery {
   page: number
@@ -21,7 +21,7 @@ export class UserController {
   }
 
   @Get()
-  @SerializeOptions({ type: UserEntity, excludeExtraneousValues: true })
+  @SerializeOptions({ type: UserEntityResponse, excludeExtraneousValues: true })
   findAll(@Query() query: UserSearchQuery) {
     return this.userService.findAll(query);
   }

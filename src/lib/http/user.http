@@ -19,9 +19,10 @@ Authorization: Bearer {{auth_token}}
 
 {
     "name": "sample {{$randomInt 1 998}}",
-    "email": "72270736748@qq.com",
+    "email": "2270736748@qq.com",
     "password": "233333332222",
-    "code": "112331"
+    "code": "323385",
+    "avatar": "https://picsum.photos/600/600?4"
 }
 
 ###
