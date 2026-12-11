@@ -36,7 +36,6 @@ export class AuthService {
     const accessionToken = await this.jwtService.signAsync(payload)
     return {
       token: accessionToken,
-      user
     };
   }
 

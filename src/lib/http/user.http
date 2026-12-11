@@ -7,7 +7,13 @@ Authorization: Bearer {{auth_token}}
 
 ###
 
-GET {{baseUrl}}/16
+GET {{baseUrl}}/17
+Authorization: Bearer {{auth_token}}
+
+
+###
+
+GET {{baseUrl}}/baseinfo
 Authorization: Bearer {{auth_token}}
 
 

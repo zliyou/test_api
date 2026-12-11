@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Inject, Module } from '@nestjs/common';
 import { UserModule } from './user/user.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { ConfigModule } from '@nestjs/config';
@@ -14,8 +14,12 @@ import { PhotoModule } from './photo/photo.module.js';
       type: "single",
       options: {
         host: "localhost",
-        port: 6379
-      }
+        port: 6379,
+        maxLoadingRetryTime: 3,
+        retryStrategy(times) {
+          return Math.min(times * 200, 2000)
+        }
+      },
     }),
     ConfigModule.forRoot({
       isGlobal: true
